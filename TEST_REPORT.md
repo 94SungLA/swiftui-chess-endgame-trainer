@@ -74,5 +74,7 @@ iPhone 17 Pro 模擬器 Debug 建置，對王車兩步題的一個黑方應手�
 
 - iOS 26.4、Apple Silicon。Xcode 無簽章建置成功，並解析 Google Sign-In 10.1.0、Identified Collections 1.1.1 及其傳遞套件。
 - iPhone 17e 通過 17 項單元和 5 項 UI 回歸測試，包含既有棋規與操作、TipKit、英語練習、英語將死結果和 SwiftData 統計。
-- iPhone 17 Pro 通過兩項獨立 UI 測試。Gemini 真實 API 回傳繁體中文局面講解，並拍攝中英文畫面。Google 官方授權頁成功載入。以真人帳號送出授權、回到 App、再次啟動恢復登入和登出尚未驗證。
+- iPhone 17 Pro 通過兩項獨立 UI 測試。Gemini 真實 API 回傳繁體中文局面講解，並拍攝中英文畫面。Google 官方授權頁成功載入。使用既有 Google 帳號完成授權，CLI 核對本機帳號資料區。XCTest 驗證重啟恢復登入、登出回訪客，以及登出後重啟仍維持訪客。
 - `Scripts/verify-catalog.sh` 完整核對 15 題並重放至將死。
+
+- 更新 Gemini 入口後，iPhone 17 Pro 驗證經由設定儲存鑰匙圈金鑰、重啟後讀取、從棋盤下方直接請求講解、收到真實回覆，以及移除測試金鑰。

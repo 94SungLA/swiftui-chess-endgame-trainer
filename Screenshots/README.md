@@ -16,3 +16,4 @@
 - [Gemini 局面講解](09-Gemini.png)
 - [英文訓練首頁](10-EnglishHome.png)
 - [英文統計](11-EnglishStats.png)
+- [棋盤下方的 Gemini 入口](12-GeminiEntry.png)

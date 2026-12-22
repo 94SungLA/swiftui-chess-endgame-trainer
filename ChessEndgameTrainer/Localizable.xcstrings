@@ -241,6 +241,16 @@
         }
       }
     },
+    "Google 登入失敗（代碼 %lld）。請重試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google sign-in failed (code %lld). Please try again."
+          }
+        }
+      }
+    },
     "Google 登入失敗，請確認連線後重試。": {
       "localizations": {
         "en": {
@@ -701,6 +711,16 @@
         }
       }
     },
+    "在練習棋盤下方開啟 Gemini 講解。金鑰儲存在此裝置的鑰匙圈。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Gemini below the practice board. Your key is stored in this device’s Keychain."
+          }
+        }
+      }
+    },
     "基本局面最短將死 · %lld 半步": {
       "localizations": {
         "en": {
@@ -777,6 +797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Learning Path"
+          }
+        }
+      }
+    },
+    "完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -1451,6 +1481,16 @@
         }
       }
     },
+    "無法儲存 Google 登入憑證，請檢查 App 簽名與鑰匙圈。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save Google credentials. Check app signing and Keychain access."
+          }
+        }
+      }
+    },
     "無法儲存未完成練習。": {
       "localizations": {
         "en": {
@@ -1837,6 +1877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use a supported rook, queen, pawn, opposite-color bishop, or bare-kings position. Remove castling and en passant flags."
+          }
+        }
+      }
+    },
+    "目前沒有可講解的建議走法。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no suggested move to explain for this position."
           }
         }
       }
@@ -2427,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restart this practice?"
+          }
+        }
+      }
+    },
+    "重試": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
           }
         }
       }

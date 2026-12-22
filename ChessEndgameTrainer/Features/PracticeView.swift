@@ -15,6 +15,7 @@ struct PracticeView: View {
     @AppStorage("training.haptics") private var haptics = true
     @State private var confirmation: Confirmation?
     @State private var showOutcome = true
+    @State private var showGemini = false
 
     private enum Confirmation: String, Identifiable {
         case leave, restart
@@ -40,6 +41,15 @@ struct PracticeView: View {
                     .frame(maxWidth: .infinity)
                     .layoutPriority(1)
                 controls
+                Button {
+                    showGemini = true
+                    if GeminiKey.read() != nil { model.requestHint() }
+                } label: {
+                    Label("用 Gemini 講解", systemImage: "sparkles")
+                }
+                .buttonStyle(ActionStyle(primary: false))
+                .disabled(model.phase != .player || model.reviewing != nil)
+                .accessibilityIdentifier("gemini.explain")
                 if tipsAvailable, model.phase == .player, model.draft.moves.isEmpty {
                     TipView(firstMoveTip)
                         .accessibilityIdentifier("training.firstMoveTip")
@@ -61,6 +71,9 @@ struct PracticeView: View {
                 showOutcome = true
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { proxy.scrollTo("outcome", anchor: .top) }
             }
+        }
+        .sheet(isPresented: $showGemini) {
+            GeminiHintExplanation(model: model)
         }
         .navigationTitle("練習")
         .navigationBarTitleDisplayMode(.inline)
@@ -205,8 +218,6 @@ struct PracticeView: View {
             Button("採用這步") { model.applyHint() }
                 .buttonStyle(ActionStyle(primary: false))
                 .accessibilityIdentifier("training.applyHint")
-            GeminiHintExplanation(position: model.position, move: hint.move)
-                .id(FEN.encode(model.position))
         }
     }
 

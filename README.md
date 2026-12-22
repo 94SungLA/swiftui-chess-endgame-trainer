@@ -23,7 +23,7 @@ xcodebuild -project ChessEndgameTrainer.xcodeproj -scheme ChessEndgameTrainer \
 
 | 第 261 題要求 | 專案功能 |
 | --- | --- |
-| AI | 先取得離線提示，再請 Gemini 講解引擎核對過的走法 |
+| AI | 點棋盤下方的 Gemini 講解，由本機引擎核對走法，再請 Gemini 解說 |
 | 登入 | Google 帳號登入、工作階段恢復與登出。訪客仍可離線練習 |
 | SwiftData | 依 Google 帳號或訪客保存本機練習紀錄 |
 | TipKit | 首次落子的操作說明 |
@@ -33,7 +33,7 @@ xcodebuild -project ChessEndgameTrainer.xcodeproj -scheme ChessEndgameTrainer \
 
 ### 設定 Gemini
 
-在「設定 → Gemini 棋局教練」儲存自己的 Gemini API 金鑰。練習時點「提示」，再點「用 Gemini 講解」。App 會傳送當前棋局、已驗證走法與語言偏好給 Google。金鑰保存在裝置鑰匙圈，能在設定中移除。題庫、棋規、提示和電腦應手可離線使用。
+在「設定 → Gemini 棋局教練」儲存自己的 Gemini API 金鑰。練習時點棋盤下方的「用 Gemini 講解」。App 會傳送當前棋局、已驗證走法與語言偏好給 Google。金鑰保存在裝置鑰匙圈，能在設定中移除。題庫、棋規、提示和電腦應手可離線使用。
 
 ### Google OAuth
 

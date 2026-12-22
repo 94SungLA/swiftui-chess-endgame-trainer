@@ -1,4 +1,5 @@
 import GoogleSignIn
+import OSLog
 import SwiftUI
 import UIKit
 
@@ -13,6 +14,7 @@ final class GoogleAccount: ObservableObject {
     @Published private(set) var busy = false
     @Published var error: LocalizedStringKey?
     private var restored = false
+    private let logger = Logger(subsystem: "tw.edu.swiftui.chessendgametrainer", category: "GoogleSignIn")
 
     var isConfigured: Bool {
         (Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String)?
@@ -39,14 +41,23 @@ final class GoogleAccount: ObservableObject {
             return
         }
         busy = true
+        error = nil
         defer { busy = false }
         do {
             let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: presenter)
             try use(result.user)
         } catch let signInError as NSError {
-            if signInError.domain != kGIDSignInErrorDomain
-                || signInError.code != GIDSignInError.canceled.rawValue {
-                error = "Google 登入失敗，請確認連線後重試。"
+            if signInError.domain == kGIDSignInErrorDomain
+                && signInError.code == GIDSignInError.canceled.rawValue { return }
+
+            let cause = signInError.userInfo[NSUnderlyingErrorKey] as? NSError
+            logger.error("Google sign-in failed; domain=\(signInError.domain, privacy: .public), code=\(signInError.code, privacy: .public), cause=\(cause?.domain ?? "none", privacy: .public), causeCode=\(cause?.code ?? 0, privacy: .public)")
+            if signInError.domain == kGIDSignInErrorDomain
+                && signInError.code == GIDSignInError.keychain.rawValue {
+                error = "無法儲存 Google 登入憑證，請檢查 App 簽名與鑰匙圈。"
+            } else {
+                let code = signInError.code
+                error = "Google 登入失敗（代碼 \(code)）。請重試。"
             }
         }
     }

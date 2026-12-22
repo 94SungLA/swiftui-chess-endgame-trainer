@@ -123,24 +123,72 @@ final class CourseDemoTests: XCTestCase {
         XCTAssertTrue(opened, "Google OAuth should open a system web view")
     }
 
-    func testRecordGeminiAndLanguages() {
+    func testRestoreGoogleSessionAndSignOut() throws {
+        guard ProcessInfo.processInfo.environment["ENDGAME_VERIFY_GOOGLE_SIGNOUT"] == "1" else {
+            throw XCTSkip("Requires an existing Google session on the simulator.")
+        }
         let app = XCUIApplication()
         app.launchEnvironment["ENDGAME_UI_RUN"] = UUID().uuidString
-        app.launchEnvironment["ENDGAME_GEMINI_LIVE_TEST"] = "1"
+        app.launchArguments += ["-training.language", "zh-Hant"]
+        app.launch()
+        app.tabBars.buttons["設定"].tap()
+        let signOut = app.buttons["account.signOut"]
+        XCTAssertTrue(signOut.waitForExistence(timeout: 15), "The saved Google session did not restore.")
+        guard signOut.exists else { return }
+        mark("google-session-restored")
+        signOut.tap()
+        let guest = app.staticTexts["訪客模式"]
+        if !guest.exists { app.tabBars.buttons["設定"].tap() }
+        XCTAssertTrue(guest.waitForExistence(timeout: 8))
+        XCTAssertFalse(signOut.exists)
+        XCTAssertTrue(app.buttons["account.signIn"].exists)
+        app.terminate()
+        app.launch()
+        app.tabBars.buttons["設定"].tap()
+        XCTAssertTrue(guest.waitForExistence(timeout: 8))
+        XCTAssertFalse(signOut.exists)
+        mark("google-signout-verified")
+    }
+
+    func testRecordGeminiAndLanguages() throws {
+        guard ProcessInfo.processInfo.environment["ENDGAME_RUN_GEMINI_LIVE"] == "1" else {
+            throw XCTSkip("Requires the live Gemini test key in the simulator.")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        let run = UUID().uuidString
+        app.launchEnvironment["ENDGAME_UI_RUN"] = run
+        app.launchEnvironment["ENDGAME_GEMINI_TEST_NAMESPACE"] = run
+        app.launchEnvironment["ENDGAME_GEMINI_PREFILL_TEST_FIELD"] = "1"
         app.launchArguments += ["-training.theme", "淺色", "-training.language", "zh-Hant"]
         app.launch()
         app.tabBars.buttons["設定"].tap()
-        XCTAssertTrue(app.buttons["account.signIn"].waitForExistence(timeout: 8))
+        let saveKey = app.descendants(matching: .any)["gemini.saveKey"].firstMatch
+        for _ in 0..<2 where !saveKey.isHittable { app.swipeUp() }
+        XCTAssertTrue(saveKey.waitForExistence(timeout: 8))
+        XCTAssertTrue(saveKey.isEnabled)
+        saveKey.tap()
+        func keyStored() -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "gemini.keyStored")).firstMatch
+        }
+        XCTAssertTrue(keyStored().waitForExistence(timeout: 8), "Gemini key was not saved to Keychain")
+        app.terminate()
+        app.launchEnvironment.removeValue(forKey: "ENDGAME_GEMINI_PREFILL_TEST_FIELD")
+        app.launch()
+        app.tabBars.buttons["設定"].tap()
+        if !keyStored().exists { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(keyStored().waitForExistence(timeout: 8), "Gemini key did not survive relaunch")
         mark("v11-start")
         shot("Account")
         pause(2)
         app.tabBars.buttons["訓練"].tap()
         app.buttons["home.start"].tap()
         XCTAssertTrue(app.buttons["training.hint"].waitForExistence(timeout: 6))
-        app.buttons["training.hint"].tap()
         let explain = app.buttons["gemini.explain"]
         for _ in 0..<4 where !explain.isHittable { app.swipeUp() }
         XCTAssertTrue(explain.isHittable)
+        shot("GeminiEntry")
+        pause(2)
         explain.tap()
         let response = app.staticTexts["gemini.response"]
         XCTAssertTrue(response.waitForExistence(timeout: 30), app.staticTexts["gemini.error"].exists
@@ -161,6 +209,12 @@ final class CourseDemoTests: XCTestCase {
         shot("EnglishStats")
         pause(2)
         mark("v11-end")
+        app.tabBars.buttons["Settings"].tap()
+        let removeKey = app.descendants(matching: .any)["gemini.removeKey"].firstMatch
+        XCTAssertTrue(removeKey.waitForExistence(timeout: 8))
+        removeKey.tap()
+        XCTAssertFalse(keyStored().exists)
+        mark("gemini-key-removed")
     }
 
     private func shot(_ title: String) {

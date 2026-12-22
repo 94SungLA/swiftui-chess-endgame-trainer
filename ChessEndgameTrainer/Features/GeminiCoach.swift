@@ -3,20 +3,22 @@ import Security
 import SwiftUI
 
 enum GeminiKey {
-    private static let identifier: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "tw.edu.swiftui.chessendgametrainer.gemini",
-        kSecAttrAccount as String: "api-key"
-    ]
-
-    static func read() -> String? {
+    private static var identifier: [String: Any] {
+        var service = "tw.edu.swiftui.chessendgametrainer.gemini"
         #if DEBUG
-        if ProcessInfo.processInfo.environment["ENDGAME_GEMINI_LIVE_TEST"] == "1" {
-            let path = URL.applicationSupportDirectory.appending(path: "gemini-ui-test.key")
-            if let key = try? String(contentsOf: path, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines),
-               !key.isEmpty { return key }
+        if let run = ProcessInfo.processInfo.environment["ENDGAME_GEMINI_TEST_NAMESPACE"],
+           let id = UUID(uuidString: run) {
+            service += ".uitest." + id.uuidString
         }
         #endif
+        return [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: "api-key"
+        ]
+    }
+
+    static func read() -> String? {
         var value: CFTypeRef?
         var query = identifier
         query[kSecReturnData as String] = true
@@ -112,61 +114,74 @@ struct GeminiCoach {
 }
 
 struct GeminiHintExplanation: View {
-    let position: Position
-    let move: Move
+    @ObservedObject var model: PracticeModel
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
-    @State private var requested = false
-    @State private var busy = false
     @State private var explanation: String?
-    @State private var error: LocalizedStringKey?
+    @State private var failure: LocalizedStringKey?
+    @State private var retry = 0
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Button {
-                requested = true
-            } label: {
-                Label("用 Gemini 講解", systemImage: "sparkles")
+        NavigationStack {
+            Page {
+                if GeminiKey.read() == nil {
+                    Text("請先在設定中儲存 Gemini API 金鑰。")
+                        .accessibilityIdentifier("gemini.error")
+                } else if let explanation {
+                    Text(explanation).accessibilityIdentifier("gemini.response")
+                } else if let failure {
+                    Text(failure).accessibilityIdentifier("gemini.error")
+                    Button("重試") {
+                        self.failure = nil
+                        if model.hint == nil { model.requestHint() }
+                        retry += 1
+                    }
+                    .buttonStyle(ActionStyle(primary: false))
+                } else if model.hintBusy || model.hint != nil {
+                    ProgressView("Gemini 正在講解")
+                } else {
+                    Text("目前沒有可講解的建議走法。")
+                }
+                Text("只在你要求時傳送棋局與建議走法給 Google。")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
-            .disabled(busy || requested)
-            .accessibilityIdentifier("gemini.explain")
-            if busy {
-                ProgressView("Gemini 正在講解")
+            .navigationTitle("Gemini 棋局教練")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { dismiss() }
+                        .accessibilityIdentifier("gemini.done")
+                }
             }
-            if let explanation {
-                Text(explanation)
-                    .font(.subheadline)
-                    .accessibilityIdentifier("gemini.response")
-            }
-            if let error {
-                Text(error).font(.footnote).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("gemini.error")
-            }
-            Text("只在你要求時傳送棋局與建議走法給 Google。")
-                .font(.caption).foregroundStyle(.secondary)
         }
-        .task(id: requested) {
-            guard requested else { return }
-            defer { busy = false; requested = false }
-            guard let key = GeminiKey.read() else {
-                error = "請先在設定中儲存 Gemini API 金鑰。"
-                return
-            }
-            busy = true
-            error = nil
-            explanation = nil
+        .task(id: RequestID(move: model.hint?.move, retry: retry)) {
+            guard let key = GeminiKey.read(), let move = model.hint?.move else { return }
             do {
-                explanation = try await GeminiCoach().explain(position: position, move: move,
+                explanation = try await GeminiCoach().explain(position: model.position, move: move,
                                                                key: key, english: locale.usesEnglish)
             } catch {
                 guard !Task.isCancelled else { return }
-                self.error = (error as? GeminiCoach.Failure ?? .unavailable).message
+                failure = (error as? GeminiCoach.Failure ?? .unavailable).message
             }
         }
+    }
+
+    private struct RequestID: Equatable {
+        let move: Move?
+        let retry: Int
     }
 }
 
 struct GeminiSettings: View {
-    @State private var key = ""
+    @State private var key = {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["ENDGAME_GEMINI_PREFILL_TEST_FIELD"] == "1" {
+            let url = URL.applicationSupportDirectory.appending(path: "gemini-ui-test.key")
+            return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        }
+        #endif
+        return ""
+    }()
     @State private var hasKey = GeminiKey.read() != nil
     @State private var showError = false
 
@@ -184,8 +199,11 @@ struct GeminiSettings: View {
                 } catch { showError = true }
             }
             .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .accessibilityIdentifier("gemini.saveKey")
             if hasKey {
                 Label("本機金鑰已設定", systemImage: "checkmark.circle")
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("gemini.keyStored")
                 Button("移除金鑰", role: .destructive) {
                     do {
                         try GeminiKey.remove()
@@ -193,11 +211,12 @@ struct GeminiSettings: View {
                         hasKey = GeminiKey.read() != nil
                     } catch { showError = true }
                 }
+                .accessibilityIdentifier("gemini.removeKey")
             }
         } header: {
             Text("Gemini 棋局教練")
         } footer: {
-            Text("在練習提示下方要求 Gemini 講解。金鑰儲存在此裝置的鑰匙圈。")
+            Text("在練習棋盤下方開啟 Gemini 講解。金鑰儲存在此裝置的鑰匙圈。")
         }
         .alert("無法更新鑰匙圈", isPresented: $showError) {
             Button("好", role: .cancel) {}
