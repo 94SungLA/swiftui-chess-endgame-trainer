@@ -63,4 +63,9 @@ iPhone 17 Pro 模擬器 Debug 建置，對王車兩步題的一個黑方應手�
 - `xcodebuild -list` 列出 3 個 targets 與共享 scheme。Debug 與 Release 無簽章建置成功，Release 包含三張求解表及 App 圖示，最低部署 17.0。
 - iPhone 17e 深色、最大輔助字級，`testDarkLargeTextLayout` 通過。首頁可開局，練習可捲至提示並高亮。視覺檢查發現的大字級橫排擠壓及座標裁切已修正。
 - iPhone 17 Pro 最終回歸 17 項單元測試、3 項 UI 測試皆通過。UI 通過 AI 應手、棋譜、悔棋、翻轉、重來、續局，及一步將死、統計、重啟持久化、清除取消與確認。另外走完王兵四種升變選單、拒絕非法 FEN、匯入王車範例、確認替換舊草稿，最後拖曳 b1 白車至 a1 並顯示將死結果。合計兩種裝置共通過 21 項測試。
+
+## 第 261 題補充版
+
+- iPhone 17 Pro 無簽章測試建置成功。17 項單元及 4 項 UI 回歸測試通過，包含 `testFirstMoveTip`，確認第一次落子後提示消失，重新進入練習也不重複顯示。
+- 獨立執行 `testRecordCourseDemo` 通過，從首頁走完提示、一步將死、對手應手、悔棋與練習統計，並擷取模擬器實錄。
 - 七張實際截圖收於 [Screenshots](Screenshots/README.md)。P0 和 P1 各項核對見 [ACCEPTANCE.md](ACCEPTANCE.md)。

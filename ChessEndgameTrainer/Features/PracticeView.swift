@@ -1,9 +1,12 @@
 import SwiftUI
+import TipKit
 
 struct PracticeView: View {
     @StateObject var model: PracticeModel
     let onFinishLibrary: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.practiceTipsAvailable) private var tipsAvailable
+    private let firstMoveTip = FirstMoveTip()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
@@ -36,6 +39,10 @@ struct PracticeView: View {
                     .frame(maxWidth: .infinity)
                     .layoutPriority(1)
                 controls
+                if tipsAvailable, model.phase == .player, model.draft.moves.isEmpty {
+                    TipView(firstMoveTip)
+                        .accessibilityIdentifier("training.firstMoveTip")
+                }
                 if let hint = model.hint, model.reviewing == nil { hintPanel(hint) }
                 if model.draft.moves.isEmpty {
                     Panel {
@@ -89,6 +96,9 @@ struct PracticeView: View {
                 do { try await Task.sleep(for: .milliseconds(180)) } catch { break }
                 model.tick()
             }
+        }
+        .onChange(of: model.draft.moves.count) { _, count in
+            if tipsAvailable && count > 0 { firstMoveTip.invalidate(reason: .actionPerformed) }
         }
         .sensoryFeedback(.selection, trigger: model.draft.moves.count) { _, _ in haptics }
         .confirmationDialog(confirmation?.title ?? "", isPresented: Binding(
