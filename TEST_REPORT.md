@@ -69,3 +69,10 @@ iPhone 17 Pro 模擬器 Debug 建置，對王車兩步題的一個黑方應手�
 - iPhone 17 Pro 無簽章測試建置成功。17 項單元及 4 項 UI 回歸測試通過，包含 `testFirstMoveTip`，確認第一次落子後提示消失，重新進入練習也不重複顯示。
 - 獨立執行 `testRecordCourseDemo` 通過，從首頁走完提示、一步將死、對手應手、悔棋與練習統計，並擷取模擬器實錄。
 - 七張實際截圖收於 [Screenshots](Screenshots/README.md)。P0 和 P1 各項核對見 [ACCEPTANCE.md](ACCEPTANCE.md)。
+
+## 1.1 課程功能驗證
+
+- iOS 26.4、Apple Silicon。Xcode 無簽章建置成功，並解析 Google Sign-In 10.1.0、Identified Collections 1.1.1 及其傳遞套件。
+- iPhone 17e 通過 17 項單元和 5 項 UI 回歸測試，包含既有棋規與操作、TipKit、英語練習、英語將死結果和 SwiftData 統計。
+- iPhone 17 Pro 通過兩項獨立 UI 測試。Gemini 真實 API 回傳繁體中文局面講解，並拍攝中英文畫面。Google 官方授權頁成功載入。以真人帳號送出授權、回到 App、再次啟動恢復登入和登出尚未驗證。
+- `Scripts/verify-catalog.sh` 完整核對 15 題並重放至將死。

@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct SettingsView: View {
+    @AppStorage("training.language") private var language: AppLanguage = .system
     @AppStorage("training.theme") private var theme: ThemeChoice = .system
     @AppStorage("training.orientation") private var orientation: Side = .white
     @AppStorage("training.haptics") private var haptics = true
@@ -12,13 +13,21 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            GoogleAccountSettings()
+            Section("語言") {
+                Picker("App 語言", selection: $language) {
+                    ForEach(AppLanguage.allCases) { Text($0.label).tag($0) }
+                }
+                .accessibilityIdentifier("settings.language")
+            }
+            GeminiSettings()
             Section("顯示與觸覺") {
                 Picker("外觀", selection: $theme) {
-                    ForEach(ThemeChoice.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(ThemeChoice.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                 }
                 .accessibilityIdentifier("settings.theme")
                 Picker("預設棋盤視角", selection: $orientation) {
-                    ForEach(Side.allCases, id: \.self) { Text($0.name).tag($0) }
+                    ForEach(Side.allCases, id: \.self) { Text(LocalizedStringKey($0.name)).tag($0) }
                 }
                 Toggle("落子觸覺回饋", isOn: $haptics)
             }
@@ -29,8 +38,8 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Section("關於") {
-                LabeledContent("殘局研究室", value: "1.0")
-                Text("離線運作。本機保存成績、設定和未完成棋局。棋子由程式繪製，無第三方引擎。")
+                LabeledContent { Text("1.1") } label: { Text("殘局研究室") }
+                Text("練習可離線使用。成績和未完成棋局保存在本機。")
                     .foregroundStyle(.secondary)
             }
             Section("本機資料") {

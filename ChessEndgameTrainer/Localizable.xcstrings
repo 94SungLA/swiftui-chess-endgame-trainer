@@ -1,0 +1,2686 @@
+{
+  "sourceLanguage": "zh-Hant",
+  "strings": {
+    "%@ · %lld 步 · %lld 提示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld move(s) · %3$lld hint(s)"
+          }
+        }
+      }
+    },
+    "%@ · %lld 步 · %lld 提示 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld move(s) · %3$lld hint(s) · %4$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld 步目標": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Mate in %lld"
+          }
+        }
+      }
+    },
+    "%@ · 實戰收束": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Open Practice"
+          }
+        }
+      }
+    },
+    "%@封住所有逃格，完成將死。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ covered every escape square and delivered checkmate."
+          }
+        }
+      }
+    },
+    "%@思考中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is thinking"
+          }
+        }
+      }
+    },
+    "%@遭到將軍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is in check"
+          }
+        }
+      }
+    },
+    "%lld / %lld 題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld lessons"
+          }
+        }
+      }
+    },
+    "%lld / %lld 題完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld completed"
+          }
+        }
+      }
+    },
+    "%lld 提示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hint(s)"
+          }
+        }
+      }
+    },
+    "%lld 次": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld session(s)"
+          }
+        }
+      }
+    },
+    "%lld 步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld move(s)"
+          }
+        }
+      }
+    },
+    "%lld 步內將死 · %@執棋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mate in %lld · %@ to move"
+          }
+        }
+      }
+    },
+    "%lld 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld seconds"
+          }
+        }
+      }
+    },
+    "50 回合未吃子或移兵": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 moves without a capture or pawn move"
+          }
+        }
+      }
+    },
+    "App 語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Language"
+          }
+        }
+      }
+    },
+    "FEN 必須包含棋盤、行棋方、易位、過路兵、半回合與回合數。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FEN requires the board, side to move, castling rights, en passant, halfmove clock, and fullmove number."
+          }
+        }
+      }
+    },
+    "Gemini API 金鑰": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini API Key"
+          }
+        }
+      }
+    },
+    "Gemini 拒絕了 API 金鑰。請在設定中檢查。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini rejected the API key. Check it in Settings."
+          }
+        }
+      }
+    },
+    "Gemini 棋局教練": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini Chess Coach"
+          }
+        }
+      }
+    },
+    "Gemini 正在講解": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini is writing an explanation"
+          }
+        }
+      }
+    },
+    "Gemini 沒有傳回文字講解。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini returned no explanation."
+          }
+        }
+      }
+    },
+    "Google 帳號": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Account"
+          }
+        }
+      }
+    },
+    "Google 帳號與訪客各自保留此裝置上的練習紀錄。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google accounts and guest mode each keep their own practice history on this device."
+          }
+        }
+      }
+    },
+    "Google 登入失敗，請確認連線後重試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google sign-in failed. Check your connection and try again."
+          }
+        }
+      }
+    },
+    "三次重複局面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Threefold repetition"
+          }
+        }
+      }
+    },
+    "三次重複或 50 回合未吃子、未移兵時，訓練會自動判和。將死優先判定。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training declares a draw after threefold repetition or 50 moves without a capture or pawn move. Checkmate takes priority."
+          }
+        }
+      }
+    },
+    "上一手終點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Move Destination"
+          }
+        }
+      }
+    },
+    "下一題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Lesson"
+          }
+        }
+      }
+    },
+    "下次可從首頁繼續目前的棋局。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can resume this position from the home screen."
+          }
+        }
+      }
+    },
+    "不足子力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insufficient material"
+          }
+        }
+      }
+    },
+    "保持王對兵的支援，同時讓黑王遠離升變路線。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the pawn supported and the black king away from the promotion route."
+          }
+        }
+      }
+    },
+    "倒數時間": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Countdown"
+          }
+        }
+      }
+    },
+    "儲存並離開": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save & Leave"
+          }
+        }
+      }
+    },
+    "儲存金鑰": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Key"
+          }
+        }
+      }
+    },
+    "先比較走完後的逃格，並留意子力是否受己王保護。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare the remaining escape squares and make sure your king protects your pieces."
+          }
+        }
+      }
+    },
+    "先用后畫出界線，別急著連續將軍。留空間讓己王跟上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a boundary with your queen. Leave space for your king to follow before giving repeated checks."
+          }
+        }
+      }
+    },
+    "先用后縮小黑王的活動區域。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your queen to shrink the black king’s territory."
+          }
+        }
+      }
+    },
+    "先用車封住一整條橫列或直行。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start by cutting off an entire rank or file with your rook."
+          }
+        }
+      }
+    },
+    "先留下黑王的合法走法，再用皇后完成包圍。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave the black king a legal move before closing the net with the queen."
+          }
+        }
+      }
+    },
+    "先衡量黑王能否接近兵。比較王步和兵步能控制哪些格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See whether the black king can reach the pawn. Compare the squares covered by a king move and a pawn move."
+          }
+        }
+      }
+    },
+    "先選棋子，再選落點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a piece, then its destination"
+          }
+        }
+      }
+    },
+    "入門": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intro"
+          }
+        }
+      }
+    },
+    "入門練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intro Lesson"
+          }
+        }
+      }
+    },
+    "兵": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pawn"
+          }
+        }
+      }
+    },
+    "兵不能置於第一或第八橫列。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pawns cannot be placed on the first or eighth rank."
+          }
+        }
+      }
+    },
+    "再試一次": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        }
+      }
+    },
+    "分別用兩隻象控制深格、淺格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assign one bishop to the dark squares and the other to the light squares."
+          }
+        }
+      }
+    },
+    "分析中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyzing"
+          }
+        }
+      }
+    },
+    "切到其他 App 時會停表。選自由練習可關閉倒數。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The timer pauses when you leave the app. Choose Free Practice to turn it off."
+          }
+        }
+      }
+    },
+    "到題庫開始練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find a Lesson"
+          }
+        }
+      }
+    },
+    "剩餘時間": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Remaining"
+          }
+        }
+      }
+    },
+    "匯出棋盤 FEN": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Board FEN"
+          }
+        }
+      }
+    },
+    "升變前留意逼和，必要時試試不同棋子。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch for stalemate before promotion, and consider underpromotion if needed."
+          }
+        }
+      }
+    },
+    "升變為%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promote to %@"
+          }
+        }
+      }
+    },
+    "半回合須為非負整數，回合數須為正整數。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The halfmove clock must be nonnegative and the fullmove number positive."
+          }
+        }
+      }
+    },
+    "原始資料已保留。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original data is preserved."
+          }
+        }
+      }
+    },
+    "反方向逼王": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive the King Back"
+          }
+        }
+      }
+    },
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "只在你要求時傳送棋局與建議走法給 Google。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your position and suggested move are sent to Google when you ask."
+          }
+        }
+      }
+    },
+    "可練習王車、王后、王兵、異色雙象對王，也可檢查雙王和局。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice rook, queen, pawn, or opposite-color bishop endgames, or verify a bare-kings draw."
+          }
+        }
+      }
+    },
+    "合法目的格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal Destination"
+          }
+        }
+      }
+    },
+    "后": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queen"
+          }
+        }
+      }
+    },
+    "和局": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw"
+          }
+        }
+      }
+    },
+    "回到最新棋步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Latest Move"
+          }
+        }
+      }
+    },
+    "回到目前局面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Current Position"
+          }
+        }
+      }
+    },
+    "回看 · %lld 半步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review · %lld half-move(s)"
+          }
+        }
+      }
+    },
+    "回題庫": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Library"
+          }
+        }
+      }
+    },
+    "圓點是可走的格。需要方向時，可點棋盤下方的「提示」。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dots mark legal destinations. Tap Hint below the board for help."
+          }
+        }
+      }
+    },
+    "在練習提示下方要求 Gemini 講解。金鑰儲存在此裝置的鑰匙圈。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Gemini under a practice hint. Your key is stored in this device’s Keychain."
+          }
+        }
+      }
+    },
+    "基本局面最短將死 · %lld 半步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablebase mate · %lld half-move(s)"
+          }
+        }
+      }
+    },
+    "基本局面最短將死以半步顯示。只有可核對的求解表才會提供距離。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verified tablebases show the shortest distance to mate in half-moves."
+          }
+        }
+      }
+    },
+    "基本局面距離不計和棋歷史。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablebase distance excludes draw history."
+          }
+        }
+      }
+    },
+    "基礎": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basic"
+          }
+        }
+      }
+    },
+    "外觀": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "套用王車範例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load Rook Example"
+          }
+        }
+      }
+    },
+    "好": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "學習路線": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learning Path"
+          }
+        }
+      }
+    },
+    "完成第一個練習後，會在這裡看到紀錄。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete your first practice to see it here."
+          }
+        }
+      }
+    },
+    "封住最後一列": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seal the Final Rank"
+          }
+        }
+      }
+    },
+    "將兩條斜線用在不同逃格，並用己王控制黑王身旁的格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the diagonals to cover different escape squares and your king to guard the adjacent squares."
+          }
+        }
+      }
+    },
+    "將死對方國王 · %@執棋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checkmate the opposing king · %@ to move"
+          }
+        }
+      }
+    },
+    "將死成功": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checkmate"
+          }
+        }
+      }
+    },
+    "對手先完成將死。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The opponent delivered checkmate first."
+          }
+        }
+      }
+    },
+    "小心逼和": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch for Stalemate"
+          }
+        }
+      }
+    },
+    "尚未練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Practiced Yet"
+          }
+        }
+      }
+    },
+    "已儲存到練習紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Practice History"
+          }
+        }
+      }
+    },
+    "已完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        }
+      }
+    },
+    "已將死對方，但超過題目的 %lld 步目標。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You delivered mate but exceeded the %lld-move target."
+          }
+        }
+      }
+    },
+    "已用完 %lld 個玩家步數，尚未將死。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All %lld of your moves are used and the opponent is not checkmated."
+          }
+        }
+      }
+    },
+    "已達 Gemini 用量限制，請稍後再試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini usage limit reached. Try again later."
+          }
+        }
+      }
+    },
+    "已選取": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        }
+      }
+    },
+    "帳號": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "建議走法": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested Move"
+          }
+        }
+      }
+    },
+    "從側面收網": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close the Net from the Side"
+          }
+        }
+      }
+    },
+    "悔棋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "想想白車放在哪一列最能限制黑王，再用白王靠近。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the rank that most restricts the black king, then bring up your own king."
+          }
+        }
+      }
+    },
+    "成功局平均步數 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. Moves in Wins %@"
+          }
+        }
+      }
+    },
+    "成功率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Win Rate"
+          }
+        }
+      }
+    },
+    "成功率 %@ · %lld / %lld 次 · 最佳 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Win rate %1$@ · %2$lld / %3$lld sessions · Best %4$@"
+          }
+        }
+      }
+    },
+    "成績儲存失敗。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the result."
+          }
+        }
+      }
+    },
+    "所有課程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Courses"
+          }
+        }
+      }
+    },
+    "把兵推到底線升變，增加可用的攻擊範圍。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promote the pawn to extend your attack."
+          }
+        }
+      }
+    },
+    "把空間一分為二": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Divide the Board"
+          }
+        }
+      }
+    },
+    "把黑王推到邊線後，用王封住相鄰逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive the black king to the edge, then cover its adjacent escape squares."
+          }
+        }
+      }
+    },
+    "挑戰時間已用完。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time is up."
+          }
+        }
+      }
+    },
+    "採用這步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play This Move"
+          }
+        }
+      }
+    },
+    "接管第七列": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the Seventh Rank"
+          }
+        }
+      }
+    },
+    "推兵到 g8，觀察升變後的攻擊方向與黑王逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push the pawn to g8 and see how the new piece affects the black king’s escapes."
+          }
+        }
+      }
+    },
+    "提示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        }
+      }
+    },
+    "提示終點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint Destination"
+          }
+        }
+      }
+    },
+    "提示起點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint Origin"
+          }
+        }
+      }
+    },
+    "收束要領": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to Convert"
+          }
+        }
+      }
+    },
+    "改練這一題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to This Lesson"
+          }
+        }
+      }
+    },
+    "放置棋子顏色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piece Color"
+          }
+        }
+      }
+    },
+    "斜線交錯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crossing Diagonals"
+          }
+        }
+      }
+    },
+    "斜線縮圈": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close In on the Diagonal"
+          }
+        }
+      }
+    },
+    "日期": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "易位標記無效，或對應的王與車不在起始格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Castling rights are invalid or a required king or rook is off its starting square."
+          }
+        }
+      }
+    },
+    "暫停這局練習？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause this practice?"
+          }
+        }
+      }
+    },
+    "更換練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch Practice"
+          }
+        }
+      }
+    },
+    "最佳步數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewest Moves"
+          }
+        }
+      }
+    },
+    "最後一步升變": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Promotion Move"
+          }
+        }
+      }
+    },
+    "最近練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent Practice"
+          }
+        }
+      }
+    },
+    "有一局未完成的練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Unfinished Practice"
+          }
+        }
+      }
+    },
+    "未完成練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished Practice"
+          }
+        }
+      }
+    },
+    "本機資料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Data"
+          }
+        }
+      }
+    },
+    "本機金鑰已設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key Stored on This Device"
+          }
+        }
+      }
+    },
+    "本題要領": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson Notes"
+          }
+        }
+      }
+    },
+    "查看最終棋盤與棋譜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Final Board and Moves"
+          }
+        }
+      }
+    },
+    "棋子": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piece"
+          }
+        }
+      }
+    },
+    "棋局 FEN": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position FEN"
+          }
+        }
+      }
+    },
+    "棋盤須有八列，每列八格，且使用合法棋子字元。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The board must have eight ranks of eight squares and use valid piece characters."
+          }
+        }
+      }
+    },
+    "棋譜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move History"
+          }
+        }
+      }
+    },
+    "次數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        }
+      }
+    },
+    "正在登入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing In"
+          }
+        }
+      }
+    },
+    "歷史紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "殘局研究室": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgame Studio"
+          }
+        }
+      }
+    },
+    "比較兩王距離與誰先走，再決定推兵。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare the kings’ distances and whose turn it is before pushing the pawn."
+          }
+        }
+      }
+    },
+    "深色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "淺色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "清除所有已完成的練習紀錄？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all completed practice history?"
+          }
+        }
+      }
+    },
+    "清除紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear History"
+          }
+        }
+      }
+    },
+    "清除練習紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Practice History"
+          }
+        }
+      }
+    },
+    "瀏覽題庫": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Library"
+          }
+        }
+      }
+    },
+    "無法儲存未完成練習。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the unfinished practice."
+          }
+        }
+      }
+    },
+    "無法恢復 Google 登入，請重新登入。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not restore Google sign-in. Please sign in again."
+          }
+        }
+      }
+    },
+    "無法更新鑰匙圈": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Update Keychain"
+          }
+        }
+      }
+    },
+    "無法清除已完成的草稿。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not remove the completed draft."
+          }
+        }
+      }
+    },
+    "無法清除紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Clear History"
+          }
+        }
+      }
+    },
+    "無法讀取上次練習。原始檔案已保留。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the last practice. The original file is preserved."
+          }
+        }
+      }
+    },
+    "無法讀取棋局": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Load Position"
+          }
+        }
+      }
+    },
+    "無法連線到 Gemini，請稍後再試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not reach Gemini. Try again later."
+          }
+        }
+      }
+    },
+    "無法開啟 Google 登入。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not start Google sign-in."
+          }
+        }
+      }
+    },
+    "無法開啟帳號資料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Open Account Data"
+          }
+        }
+      }
+    },
+    "無法開啟本機資料庫。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open the local database."
+          }
+        }
+      }
+    },
+    "無法開啟練習紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Open Practice History"
+          }
+        }
+      }
+    },
+    "王": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King"
+          }
+        }
+      }
+    },
+    "王先站上關鍵格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The King Takes a Key Square"
+          }
+        }
+      }
+    },
+    "王兵並進": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advance King and Pawn Together"
+          }
+        }
+      }
+    },
+    "王兵對王": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and Pawn"
+          }
+        }
+      }
+    },
+    "王后對王": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and Queen"
+          }
+        }
+      }
+    },
+    "王應走在兵前方，控制升變路線。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move your king ahead of the pawn to control its route to promotion."
+          }
+        }
+      }
+    },
+    "王車對王": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and Rook"
+          }
+        }
+      }
+    },
+    "王靠近前，讓車離黑王至少兩格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the rook at least two squares away from the black king until your king approaches."
+          }
+        }
+      }
+    },
+    "玩家控制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play As"
+          }
+        }
+      }
+    },
+    "玩家步數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Moves"
+          }
+        }
+      }
+    },
+    "用 Gemini 講解": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain with Gemini"
+          }
+        }
+      }
+    },
+    "用己方的王封住靠近邊角的逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your king to cover escape squares near the edge or corner."
+          }
+        }
+      }
+    },
+    "用己方的王支援子力，留意將軍與逼和。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your king to support your pieces and watch for check and stalemate."
+          }
+        }
+      }
+    },
+    "用己王保護皇后或控制最後的逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your king to protect the queen or cover the last escape square."
+          }
+        }
+      }
+    },
+    "用幾分鐘練習把優勢變成將死。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn an advantage into checkmate in a few minutes."
+          }
+        }
+      }
+    },
+    "用王控制關鍵格，護送兵到底線。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control the key squares with your king and escort the pawn to promotion."
+          }
+        }
+      }
+    },
+    "用車保持距離，讓白王站到黑王通往中央的路上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the rook at a distance and place your king in the black king’s path to the center."
+          }
+        }
+      }
+    },
+    "用車切斷路線，讓王封住逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut off the king with the rook and cover its escape squares with your king."
+          }
+        }
+      }
+    },
+    "登出 Google": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign Out of Google"
+          }
+        }
+      }
+    },
+    "白、黑各需一名國王，兩王不得相鄰。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each side needs one king, and kings cannot be adjacent."
+          }
+        }
+      }
+    },
+    "白方": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White"
+          }
+        }
+      }
+    },
+    "白王封住相鄰的格子。找一個能直接讓黑王無路可走的將軍。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White’s king covers the neighboring squares. Find the check that leaves Black with no escape."
+          }
+        }
+      }
+    },
+    "白王已控制 b7 和 b8。試著從 a 線發動最後一次將軍。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The white king already controls b7 and b8. Deliver the final check along the a-file."
+          }
+        }
+      }
+    },
+    "白王已靠近黑王。讓車繼續控制 d 線，等黑王移動後再封住邊線。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White’s king is close. Keep the rook on the d-file and cut off the edge after Black moves."
+          }
+        }
+      }
+    },
+    "白車已切斷第七列。保持限制，讓白王走到能支援將死的位置。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rook has cut off the seventh rank. Keep it covered while the king comes up to support mate."
+          }
+        }
+      }
+    },
+    "皇后能同時限制直線和斜線。每次移動後確認黑王還能走，或已在將軍中。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The queen covers straight lines and diagonals. After each move, check that Black has a move or is in check."
+          }
+        }
+      }
+    },
+    "目前僅訓練王車、王后、王兵、異色雙象對王，以及雙王。請調整子力並移除易位或過路兵標記。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a supported rook, queen, pawn, opposite-color bishop, or bare-kings position. Remove castling and en passant flags."
+          }
+        }
+      }
+    },
+    "目前沒有符合的練習紀錄。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching practice history yet."
+          }
+        }
+      }
+    },
+    "目標未達成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal Not Met"
+          }
+        }
+      }
+    },
+    "移除所點格的棋子": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Piece on Tap"
+          }
+        }
+      }
+    },
+    "移除金鑰": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Key"
+          }
+        }
+      }
+    },
+    "空格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "篩選課程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter by Course"
+          }
+        }
+      }
+    },
+    "紀錄詳情": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice Details"
+          }
+        }
+      }
+    },
+    "統計": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        }
+      }
+    },
+    "練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        }
+      }
+    },
+    "練習可離線使用。成績和未完成棋局保存在本機。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice works offline. Results and unfinished games stay on this device."
+          }
+        }
+      }
+    },
+    "練習暫停": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice Paused"
+          }
+        }
+      }
+    },
+    "練習模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice Mode"
+          }
+        }
+      }
+    },
+    "練習統計": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice Statistics"
+          }
+        }
+      }
+    },
+    "縮小黑王的範圍，同時避免逼和。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restrict the black king without stalemating it."
+          }
+        }
+      }
+    },
+    "繁體中文": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繁體中文"
+          }
+        }
+      }
+    },
+    "繼續練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Practice"
+          }
+        }
+      }
+    },
+    "翻轉": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip"
+          }
+        }
+      }
+    },
+    "耗時": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "自由練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Practice"
+          }
+        }
+      }
+    },
+    "自訂": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        }
+      }
+    },
+    "自訂棋局": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Position"
+          }
+        }
+      }
+    },
+    "自訂棋局與 FEN": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Position & FEN"
+          }
+        }
+      }
+    },
+    "落子觸覺回饋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Haptics"
+          }
+        }
+      }
+    },
+    "行棋方": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Side to Move"
+          }
+        }
+      }
+    },
+    "行棋方只能是 w 或 b。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The side to move must be w or b."
+          }
+        }
+      }
+    },
+    "行棋方沒有合法走法，也未被將軍，因此逼和。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The side to move has no legal moves and is not in check. Stalemate."
+          }
+        }
+      }
+    },
+    "被將軍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Check"
+          }
+        }
+      }
+    },
+    "觀察兩隻象各自的斜線。找出能將軍而且封住 a7 的一步。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trace both bishops’ diagonals. Find the move that gives check and covers a7."
+          }
+        }
+      }
+    },
+    "角落的最後一格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One Last Corner Square"
+          }
+        }
+      }
+    },
+    "訓練": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Train"
+          }
+        }
+      }
+    },
+    "訓練規則": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training Rules"
+          }
+        }
+      }
+    },
+    "訓練題庫": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson Library"
+          }
+        }
+      }
+    },
+    "訪客模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guest Mode"
+          }
+        }
+      }
+    },
+    "設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "課程進度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Course Progress"
+          }
+        }
+      }
+    },
+    "請先在設定中儲存 Gemini API 金鑰。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a Gemini API key in Settings first."
+          }
+        }
+      }
+    },
+    "請選擇持有額外子力的一方作為玩家。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the side with extra material."
+          }
+        }
+      }
+    },
+    "讓兩隻象控制不同顏色的逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover escape squares of both colors with your bishops."
+          }
+        }
+      }
+    },
+    "讓己王靠近對方，支援重子並控制相鄰逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring your king closer to support the major piece and cover neighboring escape squares."
+          }
+        }
+      }
+    },
+    "象": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bishop"
+          }
+        }
+      }
+    },
+    "起始": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "跟隨系統": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "車": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rook"
+          }
+        }
+      }
+    },
+    "車與王的交接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Rook–King Handoff"
+          }
+        }
+      }
+    },
+    "輪到%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to move"
+          }
+        }
+      }
+    },
+    "輸入 FEN": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter FEN"
+          }
+        }
+      }
+    },
+    "近 7 日練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 Days"
+          }
+        }
+      }
+    },
+    "這局未完成的棋步和計時會重設。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This resets the unfinished moves and timer."
+          }
+        }
+      }
+    },
+    "這會清除歷史紀錄與統計，並保留未完成棋局。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This clears history and statistics and keeps the unfinished game."
+          }
+        }
+      }
+    },
+    "這步將軍，同時封住對方所有逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This move gives check and covers all escape squares."
+          }
+        }
+      }
+    },
+    "這步會將軍，對方下一步必須解將。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This gives check, so the other side must answer it."
+          }
+        }
+      }
+    },
+    "這步減少對方可用的走法，縮小防守空間。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This move restricts the defender’s legal replies."
+          }
+        }
+      }
+    },
+    "進階": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced"
+          }
+        }
+      }
+    },
+    "過路兵目標與上一手雙格兵步不一致。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The en passant target does not match a two-square pawn move."
+          }
+        }
+      }
+    },
+    "選擇升變棋子": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Promotion Piece"
+          }
+        }
+      }
+    },
+    "重來": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart"
+          }
+        }
+      }
+    },
+    "重新開始": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart"
+          }
+        }
+      }
+    },
+    "重新開始這局？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart this practice?"
+          }
+        }
+      }
+    },
+    "重試儲存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry Saving"
+          }
+        }
+      }
+    },
+    "長代數記法，點選棋步回看。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a move to replay it. Moves use long algebraic notation."
+          }
+        }
+      }
+    },
+    "開始「%@」會替換上次的未完成棋局。已完成的成績仍會保留。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting “%@” replaces your previous unfinished game. Completed results are kept."
+          }
+        }
+      }
+    },
+    "開始第一題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start First Lesson"
+          }
+        }
+      }
+    },
+    "開始練習": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Practice"
+          }
+        }
+      }
+    },
+    "關於": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "限時": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer"
+          }
+        }
+      }
+    },
+    "限步": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Limit"
+          }
+        }
+      }
+    },
+    "限步＋限時": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move & Time Limits"
+          }
+        }
+      }
+    },
+    "雙象封角": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seal the Corner with Two Bishops"
+          }
+        }
+      }
+    },
+    "雙象對王": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two Bishops"
+          }
+        }
+      }
+    },
+    "離開": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave"
+          }
+        }
+      }
+    },
+    "需在自己的 %lld 步內將死。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deliver checkmate within %lld of your own moves."
+          }
+        }
+      }
+    },
+    "非行棋方正被將軍，這不是合法局面。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The side not to move is in check. This is an illegal position."
+          }
+        }
+      }
+    },
+    "預設棋盤視角": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Board Orientation"
+          }
+        }
+      }
+    },
+    "題庫": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library"
+          }
+        }
+      }
+    },
+    "題目": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson"
+          }
+        }
+      }
+    },
+    "顯示與觸覺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display & Haptics"
+          }
+        }
+      }
+    },
+    "馬": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knight"
+          }
+        }
+      }
+    },
+    "驗證並匯入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validate & Import"
+          }
+        }
+      }
+    },
+    "驗證並開始": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validate & Start"
+          }
+        }
+      }
+    },
+    "黑方": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black"
+          }
+        }
+      }
+    },
+    "黑王在中央。用后的長距離控制重新分隔棋盤。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The black king is in the center. Use the queen’s range to split the board again."
+          }
+        }
+      }
+    },
+    "黑王快到角落時，留一個合法逃格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave the black king a legal move as it approaches the corner."
+          }
+        }
+      }
+    },
+    "黑王還有一格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave One Square"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

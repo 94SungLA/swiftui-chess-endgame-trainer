@@ -50,11 +50,6 @@ struct Lesson: Identifiable, Hashable, Codable, Sendable {
     let player: Side
 
     var position: Position? { try? FEN.parse(fen) }
-    var objective: String {
-        if let verifiedLimit { return "\(verifiedLimit) 步內將死 · \(player.name)執棋" }
-        return "將死對方國王 · \(player.name)執棋"
-    }
-
     private static func make(_ course: Course, _ n: Int, _ title: String, _ difficulty: String,
                              _ fen: String, _ instruction: String, limit: Int? = nil) -> Self {
         Lesson(id: "\(course.rawValue)-\(n)", course: course, title: title, difficulty: difficulty,

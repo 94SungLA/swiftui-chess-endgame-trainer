@@ -3,3 +3,5 @@
 .build-*.log
 xcuserdata/
 *.xcresult
+
+Configuration/*.local.xcconfig

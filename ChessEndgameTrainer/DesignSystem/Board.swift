@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BoardView: View {
+    @Environment(\.locale) private var locale
     let position: Position
     var orientation: Side = .white
     var coordinates = true
@@ -55,8 +56,8 @@ struct BoardView: View {
                             if let onTap {
                                 Button { onTap(square) } label: { visuals }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel(square.name + "，" + (position[square]?.name ?? "空格"))
-                                    .accessibilityValue(accessibility(square, check: checked == square))
+                                    .accessibilityLabel(Text("\(square.name), \(pieceLabel(at: square))"))
+                                    .accessibilityValue(Text(LocalizedStringKey(accessibility(square, check: checked == square))))
                                     .accessibilityAddTraits(selection == square ? .isSelected : [])
                                     .accessibilityIdentifier("square-\(square.name)")
                                     .simultaneousGesture(
@@ -84,6 +85,12 @@ struct BoardView: View {
     private func displaySquare(at point: CGPoint, unit: CGFloat) -> Square? {
         guard unit > 0, point.x >= 0, point.y >= 0, point.x < unit * 8, point.y < unit * 8 else { return nil }
         return Square.display(row: Int(point.y / unit), column: Int(point.x / unit), orientation: orientation)
+    }
+
+    private func pieceLabel(at square: Square) -> String {
+        guard let piece = position[square] else { return locale.appText("空格") }
+        return [locale.appText(piece.side.name), locale.appText(piece.kind.name)]
+            .joined(separator: locale.usesEnglish ? " " : "")
     }
 
     private func accessibility(_ square: Square, check: Bool) -> String {

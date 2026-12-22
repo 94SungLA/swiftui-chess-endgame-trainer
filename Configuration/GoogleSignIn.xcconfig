@@ -1,0 +1,3 @@
+GOOGLE_IOS_CLIENT_ID = 243347400282-6v9raidqbgd594p9114hk813c10m23s1.apps.googleusercontent.com
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.243347400282-6v9raidqbgd594p9114hk813c10m23s1
+#include? "GoogleSignIn.local.xcconfig"

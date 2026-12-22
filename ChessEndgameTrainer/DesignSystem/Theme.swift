@@ -71,7 +71,7 @@ struct Panel<Content: View>: View {
 }
 
 struct SectionTitle: View {
-    let title: String
+    let title: LocalizedStringKey
     var body: some View {
         Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
     }

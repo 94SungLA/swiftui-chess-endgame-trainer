@@ -9,3 +9,10 @@
 | [05-Dark-Large-Home.png](05-Dark-Large-Home.png) | iPhone 17e 深色與最大輔助字級首頁 |
 | [06-Dark-Large-Practice.png](06-Dark-Large-Practice.png) | iPhone 17e 深色與最大輔助字級棋盤 |
 | [07-Dark-Large-Hint.png](07-Dark-Large-Hint.png) | iPhone 17e 捲到提示卡片後的畫面 |
+
+## 1.1
+
+- [Google 登入入口](08-GoogleSignIn.png)
+- [Gemini 局面講解](09-Gemini.png)
+- [英文訓練首頁](10-EnglishHome.png)
+- [英文統計](11-EnglishStats.png)

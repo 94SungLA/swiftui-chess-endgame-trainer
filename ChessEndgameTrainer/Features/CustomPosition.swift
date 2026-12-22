@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CustomPositionView: View {
+    @Environment(\.locale) private var locale
     @State private var input = Course.rook.lessons[0].fen
     @State private var position = Course.rook.lessons[0].position!
     @State private var player = Side.white
@@ -37,23 +38,23 @@ struct CustomPositionView: View {
                 ShareLink(item: FEN.encode(position)) { Label("匯出棋盤 FEN", systemImage: "square.and.arrow.up") }
                     .frame(minHeight: 44)
             }
-            if let issue { Text(issue).foregroundStyle(.red).accessibilityIdentifier("custom.error") }
+            if let issue { Text(locale.resultText(issue)).foregroundStyle(.red).accessibilityIdentifier("custom.error") }
             BoardView(position: position, onTap: paint).frame(maxWidth: 380).frame(maxWidth: .infinity)
             Panel {
                 Picker("行棋方", selection: Binding(
                     get: { position.turn },
                     set: { side in position.turn = side; syncBoard() }
                 )) {
-                    ForEach(Side.allCases, id: \.self) { Text($0.name).tag($0) }
+                    ForEach(Side.allCases, id: \.self) { Text(LocalizedStringKey($0.name)).tag($0) }
                 }
                 Picker("玩家控制", selection: $player) {
-                    ForEach(Side.allCases, id: \.self) { Text($0.name).tag($0) }
+                    ForEach(Side.allCases, id: \.self) { Text(LocalizedStringKey($0.name)).tag($0) }
                 }
                 Picker("放置棋子顏色", selection: $paintSide) {
-                    ForEach(Side.allCases, id: \.self) { Text($0.name).tag($0) }
+                    ForEach(Side.allCases, id: \.self) { Text(LocalizedStringKey($0.name)).tag($0) }
                 }
                 Picker("棋子", selection: $piece) {
-                    ForEach(Kind.allCases, id: \.self) { Text($0.name).tag($0) }
+                    ForEach(Kind.allCases, id: \.self) { Text(LocalizedStringKey($0.name)).tag($0) }
                 }
                 Toggle("移除所點格的棋子", isOn: $erase)
             }

@@ -51,11 +51,13 @@ final class PracticeModel: ObservableObject {
     }
     var remaining: Int? { draft.setup.timeLimit.map { max(0, Int(ceil(Double($0) - elapsed))) } }
     var hasSavedResult: Bool { phase == .finished && saveError == nil }
-    var status: String {
-        if let result { return result.outcome.name }
-        if !active { return "練習暫停" }
-        if phase == .thinking { return "\(position.turn.name)思考中" }
-        return Rules.inCheck(position.turn, in: position) ? "\(position.turn.name)遭到將軍" : "輪到\(position.turn.name)"
+    func status(in locale: Locale) -> String {
+        if let result { return locale.appText(result.outcome.name) }
+        if !active { return locale.appText("練習暫停") }
+        let side = locale.appText(position.turn.name)
+        if phase == .thinking { return locale.appFormat("%@思考中", side) }
+        let key = Rules.inCheck(position.turn, in: position) ? "%@遭到將軍" : "輪到%@"
+        return locale.appFormat(key, side)
     }
 
     func resume() {

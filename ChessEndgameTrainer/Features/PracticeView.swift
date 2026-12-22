@@ -4,6 +4,7 @@ import TipKit
 struct PracticeView: View {
     @StateObject var model: PracticeModel
     let onFinishLibrary: () -> Void
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.practiceTipsAvailable) private var tipsAvailable
     private let firstMoveTip = FirstMoveTip()
@@ -18,7 +19,7 @@ struct PracticeView: View {
     private enum Confirmation: String, Identifiable {
         case leave, restart
         var id: Self { self }
-        var title: String { self == .leave ? "暫停這局練習？" : "重新開始這局？" }
+        var title: LocalizedStringKey { self == .leave ? "暫停這局練習？" : "重新開始這局？" }
     }
 
     var body: some View {
@@ -47,7 +48,7 @@ struct PracticeView: View {
                 if model.draft.moves.isEmpty {
                     Panel {
                         Label("本題要領", systemImage: "book").font(.headline)
-                        Text(model.draft.setup.lesson.instruction)
+                        Text(LocalizedStringKey(model.draft.setup.lesson.instruction))
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                 } else {
@@ -111,13 +112,13 @@ struct PracticeView: View {
             }
             Button("取消", role: .cancel) {}
         } message: { action in
-            Text(action == .leave ? "下次可從首頁繼續目前的棋局。" : "這局未完成的棋步和計時會重設。")
+            Text(LocalizedStringKey(action == .leave ? "下次可從首頁繼續目前的棋局。" : "這局未完成的棋步和計時會重設。"))
         }
         .confirmationDialog("選擇升變棋子", isPresented: Binding(
             get: { !model.pendingPromotion.isEmpty }, set: { if !$0 { model.cancelPromotion() } }
         ), titleVisibility: .visible) {
             ForEach(Kind.promotions, id: \.self) { kind in
-                Button("升變為\(kind.name)") { model.promote(kind) }
+                Button("升變為\(locale.appText(kind.name))") { model.promote(kind) }
             }
             Button("取消", role: .cancel) { model.cancelPromotion() }
         }
@@ -126,8 +127,8 @@ struct PracticeView: View {
     private var header: some View {
         let setup = model.draft.setup
         return VStack(alignment: .leading, spacing: 9) {
-            Text(setup.lesson.title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-            Text(setup.lesson.objective).font(.subheadline).foregroundStyle(.secondary)
+            Text(LocalizedStringKey(setup.lesson.title)).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+            Text(setup.lesson.objective(in: locale)).font(.subheadline).foregroundStyle(.secondary)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) { status; Spacer(minLength: 8); counters }
                 VStack(alignment: .leading, spacing: 8) { status; counters }
@@ -139,7 +140,7 @@ struct PracticeView: View {
         HStack(spacing: 7) {
             if model.phase == .thinking && model.reviewing == nil { ProgressView().controlSize(.mini) }
             else { Image(systemName: model.reviewing != nil ? "clock.arrow.circlepath" : "circle.fill").font(.caption) }
-            Text(model.reviewing.map { "回看 · \($0) 半步" } ?? model.status)
+            Text(model.reviewing.map { locale.appFormat("回看 · %lld 半步", $0) } ?? model.status(in: locale))
                 .font(.subheadline.weight(.semibold))
                 .accessibilityIdentifier("training.status")
         }
@@ -178,7 +179,7 @@ struct PracticeView: View {
 
     @ViewBuilder private var interactionButtons: some View {
         Button { model.requestHint() } label: {
-            Label(model.hintBusy ? "分析中" : "提示", systemImage: "lightbulb")
+            Label(LocalizedStringKey(model.hintBusy ? "分析中" : "提示"), systemImage: "lightbulb")
         }
         .buttonStyle(ActionStyle())
         .disabled(model.phase != .player || model.reviewing != nil || model.hintBusy || model.hint != nil)
@@ -194,16 +195,18 @@ struct PracticeView: View {
 
     private func hintPanel(_ hint: Analysis) -> some View {
         Panel {
-            Label(hint.title, systemImage: "lightbulb").font(.headline)
+            Label(hint.basicMatePlies.map { locale.appFormat("基本局面最短將死 · %lld 半步", $0) } ?? locale.appText("建議走法"), systemImage: "lightbulb").font(.headline)
                 .accessibilityIdentifier("training.hintText")
             Text(model.position.notation(for: hint.move)).font(.body.monospaced().bold())
-            Text(hint.explanation).font(.subheadline)
+            Text(LocalizedStringKey(hint.explanation)).font(.subheadline)
             if hint.basicMatePlies != nil {
                 Text("基本局面距離不計和棋歷史。").font(.caption).foregroundStyle(.secondary)
             }
             Button("採用這步") { model.applyHint() }
                 .buttonStyle(ActionStyle(primary: false))
                 .accessibilityIdentifier("training.applyHint")
+            GeminiHintExplanation(position: model.position, move: hint.move)
+                .id(FEN.encode(model.position))
         }
     }
 
@@ -213,22 +216,22 @@ struct PracticeView: View {
                 .font(.system(size: 31, weight: .medium))
                 .foregroundStyle(Palette(dark: scheme == .dark).accent)
                 .accessibilityHidden(true)
-            Text(result.outcome.name).font(.largeTitle.bold()).accessibilityIdentifier("training.result")
-            Text(result.detail).foregroundStyle(.secondary)
+            Text(LocalizedStringKey(result.outcome.name)).font(.largeTitle.bold()).accessibilityIdentifier("training.result")
+            Text(locale.resultText(result.detail)).foregroundStyle(.secondary)
             if textSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 10) { resultMetrics }
             } else {
                 HStack(alignment: .top, spacing: 15) { resultMetrics }
             }
             if let error = model.saveError {
-                Text(error).foregroundStyle(.red)
+                Text(locale.resultText(error)).foregroundStyle(.red)
                 Button("重試儲存") { model.retrySave() }
             } else {
                 Label("已儲存到練習紀錄", systemImage: "checkmark.circle")
                     .font(.caption).foregroundStyle(.secondary)
                     .accessibilityIdentifier("training.saved")
             }
-            Button(nextLesson == nil ? "回題庫" : "下一題") {
+            Button(LocalizedStringKey(nextLesson == nil ? "回題庫" : "下一題")) {
                 if let nextLesson { model.restart(setup: PracticeSetup(lesson: nextLesson)) }
                 else { onFinishLibrary(); dismiss() }
             }
@@ -249,7 +252,7 @@ struct PracticeView: View {
         metric(elapsedText(Int(model.elapsed)), "耗時")
     }
 
-    private func metric(_ value: String, _ caption: String) -> some View {
+    private func metric(_ value: String, _ caption: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(value).font(.title2.monospacedDigit().bold())
             Text(caption).font(.caption).foregroundStyle(.secondary)
@@ -279,9 +282,9 @@ struct MoveTimeline: View {
             }
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
-                    stepButton("起始", ply: 0)
+                    stepButton(Text("起始"), ply: 0)
                     ForEach(moves.indices, id: \.self) { index in
-                        stepButton("\(index / 2 + 1)\(positions[index].turn == .white ? "." : "…") \(positions[index].notation(for: moves[index]))",
+                        stepButton(Text(verbatim: "\(index / 2 + 1)\(positions[index].turn == .white ? "." : "…") \(positions[index].notation(for: moves[index]))"),
                                    ply: index + 1)
                     }
                 }
@@ -293,8 +296,8 @@ struct MoveTimeline: View {
         }
     }
 
-    private func stepButton(_ name: String, ply: Int) -> some View {
-        Button(name) { onReview(ply) }
+    private func stepButton(_ name: Text, ply: Int) -> some View {
+        Button { onReview(ply) } label: { name }
             .font(.subheadline.monospaced())
             .buttonStyle(.bordered)
             .tint(reviewing == ply ? .accentColor : .secondary)

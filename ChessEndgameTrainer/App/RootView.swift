@@ -5,6 +5,7 @@ struct RootView: View {
     enum Tab: Hashable { case home, library, statistics, settings }
     @State private var tab = Tab.home
     @StateObject private var drafts: DraftStore
+    @Environment(\.locale) private var locale
     @Environment(\.colorScheme) private var scheme
     @Environment(\.modelContext) private var context
     @AppStorage("training.orientation") private var orientation: Side = .white
@@ -41,7 +42,7 @@ struct RootView: View {
         .tint(Palette(dark: scheme == .dark).accent)
         .alert("未完成練習", isPresented: Binding(get: { drafts.error != nil }, set: { if !$0 { drafts.error = nil } })) {
             Button("好", role: .cancel) {}
-        } message: { Text(drafts.error ?? "") }
+        } message: { Text(locale.resultText(drafts.error ?? "")) }
     }
 
     private func start(_ setup: PracticeSetup) -> some View {
@@ -52,6 +53,7 @@ struct RootView: View {
 struct PracticeDestination: View {
     let setup: PracticeSetup
     let onFinishLibrary: () -> Void
+    @Environment(\.locale) private var locale
     @EnvironmentObject private var drafts: DraftStore
     @Environment(\.modelContext) private var context
     @AppStorage("training.orientation") private var orientation: Side = .white
@@ -62,7 +64,7 @@ struct PracticeDestination: View {
             if drafts.current.map({ $0.setup != setup }) == true && !confirmed {
                 Page {
                     SectionTitle(title: "有一局未完成的練習")
-                    Text("開始「\(setup.lesson.title)」會替換上次的未完成棋局。已完成的成績仍會保留。")
+                    Text("開始「\(locale.appText(setup.lesson.title))」會替換上次的未完成棋局。已完成的成績仍會保留。")
                     Button("改練這一題") { confirmed = true }
                         .buttonStyle(ActionStyle())
                         .accessibilityIdentifier("training.replace")

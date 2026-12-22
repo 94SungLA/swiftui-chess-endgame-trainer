@@ -1,6 +1,6 @@
 # 殘局研究室 · Chess Endgame Trainer
 
-用 iPhone 練習如何把子力優勢轉成將死。原生 SwiftUI，資料與求解都在裝置上，第一次開啟即可從王車一步將死題開始。
+用 iPhone 練習如何把子力優勢轉成將死。原生 SwiftUI。練習紀錄與棋規求解保存在裝置上，第一次開啟即可從王車一步將死題開始。
 
 ## 執行
 
@@ -15,8 +15,29 @@ xcodebuild -project ChessEndgameTrainer.xcodeproj -scheme ChessEndgameTrainer \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.4' \
   -parallel-testing-enabled NO -derivedDataPath .build/DerivedData \
   -skip-testing:ChessEndgameTrainerUITests/TrainerUITests/testDarkLargeTextLayout \
-  CODE_SIGNING_ALLOWED=NO test
+  -skip-testing:ChessEndgameTrainerUITests/CourseDemoTests/testRecordGeminiAndLanguages \
+  CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES test
 ```
+
+## 課程功能
+
+| 第 261 題要求 | 專案功能 |
+| --- | --- |
+| AI | 先取得離線提示，再請 Gemini 講解引擎核對過的走法 |
+| 登入 | Google 帳號登入、工作階段恢復與登出。訪客仍可離線練習 |
+| SwiftData | 依 Google 帳號或訪客保存本機練習紀錄 |
+| TipKit | 首次落子的操作說明 |
+| 第三方 SPM | Google Sign-In 與 Identified Collections |
+| 多語言 | 設定中切換繁體中文、英文或跟隨系統 |
+| 特色功能 | Swift Charts 練習統計、離線查表及 FEN 棋盤編輯 |
+
+### 設定 Gemini
+
+在「設定 → Gemini 棋局教練」儲存自己的 Gemini API 金鑰。練習時點「提示」，再點「用 Gemini 講解」。App 會傳送當前棋局、已驗證走法與語言偏好給 Google。金鑰保存在裝置鑰匙圈，能在設定中移除。題庫、棋規、提示和電腦應手可離線使用。
+
+### Google OAuth
+
+設定中的「登入 Google 帳戶」會開啟 Google 授權頁。Google 帳號的練習紀錄與訪客分開保存在此裝置。課堂版的公開 iOS OAuth Client ID 與回呼 scheme 位於 `Configuration/GoogleSignIn.xcconfig`，專案 Bundle ID 為 `tw.edu.swiftui.chessendgametrainer`。使用自己的 Google Cloud 專案時，可以在應用程式相同 Bundle ID 下建立 iOS OAuth Client，將 Client ID 與反向 scheme 寫入同目錄的 `GoogleSignIn.local.xcconfig`。若 OAuth 應用程式位於測試模式，Google 登入者需列在該專案的測試使用者名單。
 
 ## 功能
 

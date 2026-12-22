@@ -6,6 +6,7 @@ final class TrainerUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchEnvironment["ENDGAME_UI_RUN"] = UUID().uuidString
+        app.launchArguments += ["-training.language", "zh-Hant"]
         app.launch()
         app.tabBars.buttons["訓練"].tap()
         shot("01-Home")
@@ -64,6 +65,7 @@ final class TrainerUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchEnvironment["ENDGAME_UI_RUN"] = UUID().uuidString
+        app.launchArguments += ["-training.language", "zh-Hant"]
         app.launch()
         openLesson("rook", id: "rook-2", app: app)
         let status = app.staticTexts["training.status"]
@@ -116,6 +118,7 @@ final class TrainerUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchEnvironment["ENDGAME_UI_RUN"] = UUID().uuidString
+        app.launchArguments += ["-training.language", "zh-Hant"]
         app.launch()
         openLesson("pawn", id: "pawn-1", app: app)
         let pawn = app.buttons["square-g7"]
@@ -172,6 +175,7 @@ final class TrainerUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchEnvironment["ENDGAME_UI_RUN"] = UUID().uuidString
+        app.launchArguments += ["-training.language", "zh-Hant"]
         app.launchArguments += ["-training.theme", "深色"]
         app.launch()
         XCTAssertTrue(app.staticTexts["開始練習"].waitForExistence(timeout: 5))

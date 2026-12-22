@@ -5,6 +5,7 @@ import Charts
 struct StatisticsView: View {
     let attempts: [Attempt]
     let showLibrary: () -> Void
+    @Environment(\.locale) private var locale
     @State private var course: Course?
 
     private var records: [Attempt] { attempts.filter { course == nil || $0.course == course?.rawValue } }
@@ -36,7 +37,7 @@ struct StatisticsView: View {
             }
             Picker("篩選課程", selection: $course) {
                 Text("所有課程").tag(nil as Course?)
-                ForEach(Course.allCases) { Text($0.title).tag(Optional($0)) }
+                ForEach(Course.allCases) { Text(LocalizedStringKey($0.title)).tag(Optional($0)) }
             }
             .accessibilityIdentifier("stats.filter")
             Panel {
@@ -44,19 +45,19 @@ struct StatisticsView: View {
                     HStack(alignment: .top, spacing: 13) { overview }
                     VStack(alignment: .leading, spacing: 9) { overview }
                 }
-                Text(wins.isEmpty ? "成功局平均步數 —" :
-                        "成功局平均步數 " + (Double(wins.reduce(0) { $0 + $1.playerMoves }) / Double(wins.count))
-                            .formatted(.number.precision(.fractionLength(1))))
+                let avg = wins.isEmpty ? "—" : (Double(wins.reduce(0) { $0 + $1.playerMoves }) / Double(wins.count))
+                    .formatted(.number.locale(locale).precision(.fractionLength(1)))
+                Text("成功局平均步數 \(avg)")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             Panel {
                 SectionTitle(title: "近 7 日練習")
                 let maxCount = max(1, days.map(\.count).max() ?? 1)
                 Chart(days) { day in
-                    BarMark(x: .value("日期", day.id, unit: .day), y: .value("次數", day.count))
+                    BarMark(x: .value(locale.appText("日期"), day.id, unit: .day), y: .value(locale.appText("次數"), day.count))
                         .foregroundStyle(Color.accentColor)
                         .cornerRadius(3)
-                        .accessibilityLabel(day.id.formatted(.dateTime.month().day()))
+                        .accessibilityLabel(day.id.formatted(.dateTime.locale(locale).month().day()))
                         .accessibilityValue("\(day.count) 次")
                 }
                 .chartYScale(domain: 0...maxCount)
@@ -78,7 +79,7 @@ struct StatisticsView: View {
                     ForEach(course.map { [$0] } ?? Course.allCases) { item in
                         let ids = Set(wins.filter { $0.course == item.rawValue }.compactMap(\.lessonID))
                         HStack {
-                            Text(item.title).font(.subheadline)
+                            Text(LocalizedStringKey(item.title)).font(.subheadline)
                             Spacer()
                             Text("\(ids.count) / \(item.lessons.count) 題").font(.caption.monospacedDigit())
                         }
@@ -89,11 +90,16 @@ struct StatisticsView: View {
                             let all = records.filter { $0.lessonID == lesson.id }
                             let victory = all.filter { $0.outcome == .success }
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(lesson.title).font(.subheadline.weight(.medium))
-                                Text(all.isEmpty ? "尚未練習" : "成功率 " + (Double(victory.count) / Double(all.count))
-                                    .formatted(.percent.precision(.fractionLength(0))) + " · \(victory.count) / \(all.count) 次 · 最佳 " +
-                                     (victory.map(\.playerMoves).min().map { "\($0) 步" } ?? "—"))
-                                    .font(.caption).foregroundStyle(.secondary)
+                                Text(LocalizedStringKey(lesson.title)).font(.subheadline.weight(.medium))
+                                if all.isEmpty {
+                                    Text("尚未練習").font(.caption).foregroundStyle(.secondary)
+                                } else {
+                                    let rate = (Double(victory.count) / Double(all.count))
+                                        .formatted(.percent.locale(locale).precision(.fractionLength(0)))
+                                    let best = victory.map(\.playerMoves).min().map { locale.appFormat("%lld 步", $0) } ?? "—"
+                                    Text("成功率 \(rate) · \(victory.count) / \(all.count) 次 · 最佳 \(best)")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
@@ -114,7 +120,7 @@ struct StatisticsView: View {
         metric(wins.map(\.playerMoves).min().map(String.init) ?? "—", "最佳步數")
     }
 
-    private func metric(_ value: String, _ label: String) -> some View {
+    private func metric(_ value: String, _ label: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(value).font(.title.monospacedDigit().bold())
             Text(label).font(.caption).foregroundStyle(.secondary)
@@ -127,13 +133,14 @@ struct StatisticsView: View {
 
 struct AttemptRow: View {
     let attempt: Attempt
+    @Environment(\.locale) private var locale
     var body: some View {
         Panel {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: attempt.outcome.symbol).foregroundStyle(Color.accentColor)
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(attempt.title).font(.headline)
-                    Text("\(attempt.outcome.name) · \(attempt.playerMoves) 步 · \(attempt.hintCount) 提示")
+                    Text(LocalizedStringKey(attempt.title)).font(.headline)
+                    Text("\(locale.appText(attempt.outcome.name)) · \(attempt.playerMoves) 步 · \(attempt.hintCount) 提示")
                         .font(.caption).foregroundStyle(.secondary)
                     Text(attempt.finishedAt, format: .dateTime.month().day().hour().minute())
                         .font(.caption2).foregroundStyle(.secondary)
@@ -149,6 +156,7 @@ struct AttemptRow: View {
 
 struct AttemptDetail: View {
     let attempt: Attempt
+    @Environment(\.locale) private var locale
     @State private var reviewing: Int?
     private var positions: [Position] {
         guard let start = try? FEN.parse(attempt.initialFEN) else { return [] }
@@ -164,11 +172,11 @@ struct AttemptDetail: View {
 
     var body: some View {
         Page {
-            Text(attempt.title).font(.largeTitle.bold())
+            Text(LocalizedStringKey(attempt.title)).font(.largeTitle.bold())
             Panel {
-                Label(attempt.outcome.name, systemImage: attempt.outcome.symbol).font(.title3.bold())
-                Text(attempt.detail).foregroundStyle(.secondary)
-                Text("\(attempt.mode) · \(attempt.playerMoves) 步 · \(attempt.hintCount) 提示 · " + elapsedText(attempt.elapsedSeconds))
+                Label(LocalizedStringKey(attempt.outcome.name), systemImage: attempt.outcome.symbol).font(.title3.bold())
+                Text(locale.resultText(attempt.detail)).foregroundStyle(.secondary)
+                Text("\(locale.appText(attempt.mode)) · \(attempt.playerMoves) 步 · \(attempt.hintCount) 提示 · \(elapsedText(attempt.elapsedSeconds))")
             }
             let history = positions
             if let final = history.last {

@@ -1,9 +1,11 @@
 import SwiftUI
+import IdentifiedCollections
 
 struct HomeView: View {
     let attempts: [Attempt]
     @ObservedObject var drafts: DraftStore
     let showLibrary: () -> Void
+    @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.colorScheme) private var scheme
 
@@ -37,7 +39,7 @@ struct HomeView: View {
                         }
                     }
                     NavigationLink(value: setup) {
-                        Label(drafts.current == nil ? "開始第一題" : "繼續練習",
+                        Label(LocalizedStringKey(drafts.current == nil ? "開始第一題" : "繼續練習"),
                               systemImage: "play.fill")
                     }
                     .buttonStyle(ActionStyle())
@@ -73,10 +75,10 @@ struct HomeView: View {
     }
     private func resumeDetails(_ setup: PracticeSetup) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(drafts.current == nil ? "入門練習" : "未完成練習")
+            Text(LocalizedStringKey(drafts.current == nil ? "入門練習" : "未完成練習"))
                 .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(setup.lesson.title).font(.title3.bold())
-            Text(setup.lesson.objective).font(.footnote).foregroundStyle(.secondary)
+            Text(LocalizedStringKey(setup.lesson.title)).font(.title3.bold())
+            Text(setup.lesson.objective(in: locale)).font(.footnote).foregroundStyle(.secondary)
         }
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -116,10 +118,10 @@ private struct CourseRow: View {
                 }
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(spacing: 7) {
-                        Text(course.title).font(.headline)
+                        Text(LocalizedStringKey(course.title)).font(.headline)
                         Text(course.abbreviation).font(.caption.monospaced().weight(.semibold)).foregroundStyle(.secondary)
                     }
-                    Text(course.focus).font(.footnote).foregroundStyle(.secondary)
+                    Text(LocalizedStringKey(course.focus)).font(.footnote).foregroundStyle(.secondary)
                     Text("\(course.lessons.filter { completed.contains($0.id) }.count) / \(course.lessons.count) 題完成")
                         .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 }
@@ -134,21 +136,25 @@ private struct CourseRow: View {
 struct CourseView: View {
     let course: Course
     let attempts: [Attempt]
+    @Environment(\.locale) private var locale
+    private var lessons: IdentifiedArrayOf<Lesson> {
+        IdentifiedArray(uniqueElements: course.lessons)
+    }
 
     var body: some View {
         Page {
             VStack(alignment: .leading, spacing: 8) {
                 Text(course.abbreviation).font(.subheadline.monospaced().weight(.semibold)).foregroundStyle(.secondary)
-                Text(course.title).font(.largeTitle.bold())
+                Text(LocalizedStringKey(course.title)).font(.largeTitle.bold())
             }
             Panel {
                 Text("收束要領").font(.headline)
                 ForEach(course.tips, id: \.self) { tip in
-                    Label(tip, systemImage: "circle.fill").font(.subheadline)
+                    Label(LocalizedStringKey(tip), systemImage: "circle.fill").font(.subheadline)
                 }
             }
             VStack(spacing: 12) {
-                ForEach(course.lessons) { lesson in
+                ForEach(lessons) { lesson in
                     NavigationLink(value: lesson) {
                         Panel {
                             HStack(spacing: 13) {
@@ -156,8 +162,10 @@ struct CourseView: View {
                                     BoardView(position: position, coordinates: false).frame(width: 62)
                                 }
                                 VStack(alignment: .leading, spacing: 5) {
-                                    Text(lesson.title).font(.headline)
-                                    Text(lesson.difficulty + (lesson.verifiedLimit.map { " · \($0) 步目標" } ?? " · 實戰收束"))
+                                    Text(LocalizedStringKey(lesson.title)).font(.headline)
+                                    Text(lesson.verifiedLimit.map {
+                                        locale.appFormat("%@ · %lld 步目標", locale.appText(lesson.difficulty), $0)
+                                    } ?? locale.appFormat("%@ · 實戰收束", locale.appText(lesson.difficulty)))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer(minLength: 0)
@@ -174,28 +182,29 @@ struct CourseView: View {
                 }
             }
         }
-        .navigationTitle(course.title)
+        .navigationTitle(LocalizedStringKey(course.title))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 struct LessonDetail: View {
     let lesson: Lesson
+    @Environment(\.locale) private var locale
     @State private var mode = PracticeMode.practice
     @State private var seconds = 60
 
     var body: some View {
         Page {
             VStack(alignment: .leading, spacing: 7) {
-                Text(lesson.title).font(.largeTitle.bold())
-                Text(lesson.objective).foregroundStyle(.secondary)
+                Text(LocalizedStringKey(lesson.title)).font(.largeTitle.bold())
+                Text(lesson.objective(in: locale)).foregroundStyle(.secondary)
             }
             if let position = lesson.position {
                 BoardView(position: position).frame(maxWidth: 320).frame(maxWidth: .infinity)
             }
             Panel {
                 Text("本題要領").font(.headline)
-                Text(lesson.instruction).foregroundStyle(.secondary)
+                Text(LocalizedStringKey(lesson.instruction)).foregroundStyle(.secondary)
             }
             Panel {
                 Picker("練習模式", selection: $mode) {
