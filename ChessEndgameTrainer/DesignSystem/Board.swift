@@ -35,7 +35,7 @@ struct BoardView: View {
                 .padding(.leading, 18)
                 .accessibilityHidden(true)
             }
-            .font(.caption2.monospacedDigit().weight(.semibold))
+            .font(.system(size: 10, weight: .semibold, design: .monospaced))
             .foregroundStyle(.secondary)
         } else {
             grid(checked: nil)
@@ -59,17 +59,22 @@ struct BoardView: View {
                                     .accessibilityValue(accessibility(square, check: checked == square))
                                     .accessibilityAddTraits(selection == square ? .isSelected : [])
                                     .accessibilityIdentifier("square-\(square.name)")
+                                    .simultaneousGesture(
+                                        DragGesture(minimumDistance: 12, coordinateSpace: .named("board-grid"))
+                                            .onEnded { value in
+                                                if let target = displaySquare(at: value.location, unit: size) {
+                                                    onDrag?(square, target)
+                                                }
+                                            },
+                                        including: onDrag != nil && position[square]?.side == position.turn ? .all : .none
+                                    )
                             } else { visuals }
                         }
                     }
                 }
             }
             .coordinateSpace(name: "board-grid")
-            .simultaneousGesture(DragGesture(minimumDistance: 12, coordinateSpace: .named("board-grid")).onEnded { value in
-                guard let onDrag, let from = displaySquare(at: value.startLocation, unit: size),
-                      let to = displaySquare(at: value.location, unit: size) else { return }
-                onDrag(from, to)
-            })
+
         }
         .aspectRatio(1, contentMode: .fit)
         .clipShape(.rect(cornerRadius: coordinates ? 7 : 4))

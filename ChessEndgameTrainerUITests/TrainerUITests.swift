@@ -141,16 +141,22 @@ final class TrainerUITests: XCTestCase {
         let fen = app.descendants(matching: .any)["custom.fen"].firstMatch
         XCTAssertTrue(fen.waitForExistence(timeout: 4))
         fen.tap()
-        let current = fen.value as? String ?? ""
-        fen.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + "invalid")
+        fen.tap(withNumberOfTaps: 2, numberOfTouches: 1)
+        let selectAll = app.menuItems["Select All"]
+        if selectAll.waitForExistence(timeout: 2) { selectAll.tap() }
+        else {
+            let end = fen.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.85))
+            end.tap()
+        }
+        fen.typeText("invalid")
         app.buttons["custom.import"].tap()
         XCTAssertTrue(app.staticTexts["custom.error"].waitForExistence(timeout: 4))
-        let valid = "k7/2K5/8/8/8/8/8/1R6 w - - 0 1"
-        reveal(fen, app: app)
-        fen.tap()
-        let badValue = fen.value as? String ?? ""
-        fen.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: badValue.count) + valid)
-        app.buttons["custom.import"].tap()
+        let template = app.buttons["套用王車範例"]
+        reveal(template, app: app)
+        template.tap()
+        let load = app.buttons["custom.import"]
+        reveal(load, app: app)
+        load.tap()
         XCTAssertFalse(app.staticTexts["custom.error"].exists)
         let start = app.buttons["custom.start"]
         reveal(start, app: app)
@@ -203,7 +209,11 @@ final class TrainerUITests: XCTestCase {
     }
 
     private func reveal(_ element: XCUIElement, app: XCUIApplication) {
-        for _ in 0..<4 where !element.isHittable { app.swipeUp() }
+        for _ in 0..<6 where !element.isHittable {
+            let bottom = app.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: 0.78))
+            let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: 0.39))
+            bottom.press(forDuration: 0.01, thenDragTo: top, withVelocity: .fast, thenHoldForDuration: 0)
+        }
     }
 
     private func shot(_ name: String) {

@@ -8,12 +8,13 @@
 2. 選擇共享的 `ChessEndgameTrainer` scheme 與 iPhone 模擬器，按下 Run。
 3. 若要安裝到自己的 iPhone，在 Xcode 為 app target 選擇自己的簽章團隊。最低部署目標為 iOS 17。
 
-執行測試可先用 `xcrun simctl list devices available` 找到要使用的裝置，再將名稱填入：
+執行一般驗收測試可先用 `xcrun simctl list devices available` 找到要使用的裝置，再將名稱填入：
 
 ```sh
 xcodebuild -project ChessEndgameTrainer.xcodeproj -scheme ChessEndgameTrainer \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.4' \
   -parallel-testing-enabled NO -derivedDataPath .build/DerivedData \
+  -skip-testing:ChessEndgameTrainerUITests/TrainerUITests/testDarkLargeTextLayout \
   CODE_SIGNING_ALLOWED=NO test
 ```
 

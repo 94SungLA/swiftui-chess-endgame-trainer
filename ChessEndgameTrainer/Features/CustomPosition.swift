@@ -29,6 +29,11 @@ struct CustomPositionView: View {
                 Button("驗證並匯入", action: importPosition)
                     .buttonStyle(ActionStyle(primary: false))
                     .accessibilityIdentifier("custom.import")
+                Button("套用王車範例") {
+                    input = Course.rook.lessons[0].fen
+                    importPosition()
+                }
+                .frame(minHeight: 44)
                 ShareLink(item: FEN.encode(position)) { Label("匯出棋盤 FEN", systemImage: "square.and.arrow.up") }
                     .frame(minHeight: 44)
             }
