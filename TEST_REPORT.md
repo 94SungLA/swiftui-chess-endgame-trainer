@@ -57,3 +57,10 @@ xcodebuild -project ChessEndgameTrainer.xcodeproj -scheme ChessEndgameTrainer \
 ## 效能
 
 iPhone 17 Pro 模擬器 Debug 建置，對王車兩步題的一個黑方應手，以 `ContinuousClock` 量測。冷查詢（包含開啟表資源）約 0.32 毫秒，之後 15 次平均 1.54 毫秒、最大 22.58 毫秒。這是求解服務計算與讀表時間，不含畫面更新。無表局面使用 220 毫秒搜尋預算，以間隔節點檢查時間和取消，逾時保留已完成搜尋結果或選擇合法備援。
+
+## 建置及大字級已確認
+
+- `xcodebuild -list` 列出 3 個 targets 與共享 scheme。Debug 與 Release 無簽章建置成功，Release 包含三張求解表及 App 圖示，最低部署 17.0。
+- iPhone 17e 深色、最大輔助字級，`testDarkLargeTextLayout` 通過。首頁可開局，練習可捲至提示並高亮。視覺檢查發現的大字級橫排擠壓及座標裁切已修正。
+- iPhone 17 Pro 最終回歸 17 項單元測試、3 項 UI 測試皆通過。UI 通過 AI 應手、棋譜、悔棋、翻轉、重來、續局，及一步將死、統計、重啟持久化、清除取消與確認。另外走完王兵四種升變選單、拒絕非法 FEN、匯入王車範例、確認替換舊草稿，最後拖曳 b1 白車至 a1 並顯示將死結果。合計兩種裝置共通過 21 項測試。
+- 七張實際截圖收於 [Screenshots](Screenshots/README.md)。P0 和 P1 各項核對見 [ACCEPTANCE.md](ACCEPTANCE.md)。
